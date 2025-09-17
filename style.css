@@ -1,10 +1,10 @@
 :root{
-  --space-1: clamp(8px, 1.2vmin, 16px);
-  --space-2: clamp(12px, 1.8vmin, 24px);
+  --space-1: clamp(0.5rem, 1.2vmin, 1rem);
+  --space-2: clamp(0.75rem, 1.8vmin, 1.5rem);
   --radius: 6px;
-  --swatch: clamp(28px, 3.2vmin, 40px);
+  --swatch: clamp(32px, 5vmin, 40px);
   --grid-size: min(95vmin, 1200px);
-  --cell-border: 2px;
+  --cell-border: max(1.5px, 0.2vmin);
 }
 
 * {
@@ -14,11 +14,37 @@
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.title {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-align: center;
+  color: #333;
+  letter-spacing: 1px;
+
+  background: linear-gradient(90deg, #ff3d00, #ffea00, #00e676, #2979ff, #d500f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+#title-mobile { display: none; }
+#title-desktop { 
+  display: block; 
+  margin-bottom: 3rem;
+}
+
+.main-layout {
+  min-height: 100dvh;
   display: flex;
-  gap: var(--space-2);
   justify-content: space-around;
   align-items: center;
+  gap: var(--space-2);
   padding: var(--space-2);
 }
 
@@ -78,8 +104,8 @@ body {
 }
 
 .swatch.active {
-  outline: 3px solid #333;
-  outline-offset: 2px;
+  outline: max(2px, 0.3vmin) solid #333;
+  outline-offset: max(2px, 0.25vmin);
 }
 
 .swatch.custom {
@@ -119,14 +145,17 @@ body {
 #modeToggle {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: var(--space-1);
   margin-top: var(--space-1);
 }
 
 #modeToggle button {
-  padding: 4px 8px;
+  flex: 1;
+  padding: 0.5em 0.75em;
   cursor: pointer;
-  min-width: clamp(64px, 10vmin, 96px);
+  font-size: 0.95rem;
+  min-width: clamp(5rem, 8vmin, 8rem);
 }
 
 #modeToggle button.active {
@@ -138,7 +167,7 @@ body {
   appearance: none;
   border: 1px solid #bbb;
   border-radius: var(--radius);
-  padding: 6px 10px;
+  padding: 0.5em 0.75em;
   background: linear-gradient(#f8f8f8, #ececec);
   box-shadow: 0 1px 0 rgba(0,0,0,0.05);
   cursor: pointer;
@@ -160,18 +189,26 @@ body {
 
 #export {
   width: 100%;
-  margin-top: var(--space-1);
+  margin-top: 0.5rem;
   font-weight: 600;
 }
 
 @media (max-width: 900px){
-  body{
+  :root{ --grid-size: min(90svmin, 92svw); }
+
+  .main-layout{
+    min-height: 90svh;
     flex-direction: column;
     justify-content: space-evenly;
-    gap: clamp(32px, 12vmin, 120px);;
+    gap: clamp(64px, 12vmin, 120px);
   }
+
+  #title-mobile { 
+    display: block; 
+    margin-top: var(--space-1);
+  }
+  #title-desktop { display: none; }
   
-  :root{ --grid-size: min(90vmin, 92vw); }
   #sidebar{ width: min(92vw, 420px); }
   #palette{
     grid-template-columns: repeat(6, var(--swatch));

@@ -7,23 +7,25 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id="container">
+    <h1 id="title-mobile" class="title">PixelPad</h1>
+    <div class="main-layout">
+        <div id="container"></div>
+        <div id="sidebar">
+            <h1 id="title-desktop" class="title">PixelPad</h1>
+            <div class="row">
+                <button id="size">Resize</button>
+                <button id="clear">Clear</button>
+            </div>
+            <label><input type="checkbox" id="gridToggle" checked> Grid lines</label>
+            <div id="palette">
 
-    </div>
-    <div id="sidebar">
-        <div class="row">
-            <button id="size">Resize</button>
-            <button id="clear">Clear</button>
+            </div>
+            <div id="modeToggle">
+                <button id="colorMode">Color</button>
+                <button id="shadeMode">Shade</button>
+            </div>
+            <button id="export">Export PNG</button>
         </div>
-        <label><input type="checkbox" id="gridToggle" checked> Grid lines</label>
-        <div id="palette">
-
-        </div>
-        <div id="modeToggle">
-            <button id="colorMode">Color</button>
-            <button id="shadeMode">Shade</button>
-        </div>
-        <button id="export">Export PNG</button>
     </div>
     <script src="./script.js"></script>
 </body>
